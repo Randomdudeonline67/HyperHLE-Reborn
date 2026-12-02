@@ -457,7 +457,19 @@ fn run_session<T: Iterator<Item = String>>(
     };
 
     let app_id = bundle.bundle_identifier();
-
+    if app_id == "com.trinitigame.callofminizombies2" {
+        log!("Applying Call of Mini: Zombies 2 landscape touch profile.");
+        for name in [
+            "TOUCHHLE_LANDSCAPE_UISCREEN_BOUNDS",
+            "TOUCHHLE_TRACE_TOUCHES",
+        ] {
+            if std::env::var_os(name).is_none() {
+                unsafe {
+                    std::env::set_var(name, "1");
+                }
+            }
+        }
+    }
     // Gangstar Rio is landscape-only. Keep UIScreen's point and pixel axes
     // aligned with the active orientation; portrait axes leave its EAGL scene
     // occupying only a small portion of the display.
